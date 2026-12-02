@@ -87,7 +87,7 @@ a{
 .primary-button:hover{
     background-color: var(--color-foreground);
     color: var(--color-background);
-    animation: 500ms ease-in-out;
+    animation: 1000ms ease-out;
 }
 
 .secondary-button {
@@ -315,7 +315,7 @@ header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 8px;
     padding: 0 4px;
 }
 
