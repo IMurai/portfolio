@@ -12,23 +12,33 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="intro-overlay">
+        <p class="intro-greeting">
+            <span class="intro-dot"></span>
+            <span class="intro-word">Hello</span>
+        </p>
+        <svg class="intro-curve">
+            <path class="intro-curve-path"></path>
+        </svg>
+    </div>
+
     <header>
         <div class="navbar-container">
             <a class="nav-title" href="index.html">Raihaan</a>
             <nav class="nav-actions">
                 <ul class="nav-menu">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
+                        <a class="nav-link" href="#hero-section">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a class="nav-link" href="#about-section">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="projects.html">Projects</a>
+                        <a class="nav-link" href="#projects-section">Projects</a>
                     </li>
                 </ul>
 
-                <a class="button secondary-button" href="#contact">Contact</a>
+                <a class="button secondary-button" href="#contact-section">Contact</a>
             </nav>
         </div>
     </header>
@@ -91,7 +101,7 @@
                         Projects Completed
                     </p>
                     <p class="stat-number">
-                        15<span class="stat-suffix">+</span>
+                        <span class="stat-count">15</span><span class="stat-suffix">+</span>
                     </p>
                 </div>
 
@@ -100,8 +110,88 @@
                         Years of Experience
                     </p>
                     <p class="stat-number">
-                        2<span class="stat-suffix">+</span>
+                        <span class="stat-count">2</span><span class="stat-suffix">+</span>
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services-section">
+            <div class="services-container reveal">
+                <p class="services-statement">
+                    I Like Mapping Messy Problems Into Clean Flows And Interfaces That Feel Obvious To Use.
+                </p>
+
+                <div class="services-list">
+                    <div class="service-item is-open">
+                        <div class="service-header">
+                            <p class="service-title">
+                                UI/UX Design
+                            </p>
+                            <button class="service-toggle" type="button">
+                                <span class="service-toggle-icon">+</span>
+                            </button>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-body-inner">
+                                <p class="service-description">
+                                    Turning Complex Ideas Into Simple, Intuitive Interfaces Through Thoughtful User Flows, Wireframes, And Visual Design.
+                                </p>
+                                <div class="service-tags">
+                                    <p class="service-tag">Figma</p>
+                                    <p class="service-tag">Prototyping</p>
+                                    <p class="service-tag">User Flows</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-item">
+                        <div class="service-header">
+                            <p class="service-title">
+                                Fullstack Web Dev
+                            </p>
+                            <button class="service-toggle" type="button">
+                                <span class="service-toggle-icon">+</span>
+                            </button>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-body-inner">
+                                <p class="service-description">
+                                    Building Responsive, Reliable Web Applications From Polished Frontend Experiences To Backend Systems That Power Them.
+                                </p>
+                                <div class="service-tags">
+                                    <p class="service-tag">Next.js</p>
+                                    <p class="service-tag">Node.js</p>
+                                    <p class="service-tag">APIs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-item">
+                        <div class="service-header">
+                            <p class="service-title">
+                                Mobile App Dev
+                            </p>
+                            <button class="service-toggle" type="button">
+                                <span class="service-toggle-icon">+</span>
+                            </button>
+                        </div>
+                        <div class="service-body">
+                            <div class="service-body-inner">
+                                <p class="service-description">
+                                    Creating Mobile Experiences That Feel Intuitive, Perform Smoothly, And Solve Everyday Problems.
+                                </p>
+                                <div class="service-tags">
+                                    <p class="service-tag">Flutter</p>
+                                    <p class="service-tag">Kotlin</p>
+                                    <p class="service-tag">Firebase</p>
+                                    <p class="service-tag">SQLite</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

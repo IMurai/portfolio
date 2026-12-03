@@ -78,6 +78,61 @@ a{
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-foreground);
+
+    transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
+}
+
+.intro-overlay.is-hidden {
+    transform: translateY(-100vh);
+}
+
+.intro-greeting {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--color-background);
+
+    animation: intro-fade-in 0.2s ease-out;
+}
+
+.intro-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-background);
+}
+
+.intro-curve {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: calc(100% + 300px);
+    pointer-events: none;
+}
+
+.intro-curve-path {
+    fill: var(--color-foreground);
+}
+
+@keyframes intro-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 .button {
     padding: 16px 32px;
     border-radius: 99px;
@@ -89,27 +144,46 @@ a{
 
 .primary-button {
     background-color: var(--color-secondary);
-    border: solid 1px var(--color-secondary);
+    border: 1px solid var(--color-secondary);
     color: var(--color-foreground);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .primary-button:hover{
     background-color: var(--color-foreground);
-    border: solid 1px var(--color-foreground);
+    border-color: var(--color-foreground);
     color: var(--color-secondary);
+
+
     cursor: pointer;
 }
 
 .secondary-button {
-    background-color: black;
-    border: solid 1px var(--color-foreground);
-    color: white;
+    background-color: var(--color-foreground);
+    border: 1px solid var(--color-foreground);
+    color: var(--color-background);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .secondary-button:hover {
-    cursor: pointer;
-    background-color: transparent;
+    background-color: var(--color-foreground);
+    border-color: var(--color-secondary);
     color: var(--color-secondary);
+
+
+    cursor: pointer;
 }
 
 header {
@@ -147,6 +221,22 @@ header {
 
 .nav-link, .nav-title  {
     color: black;
+}
+
+.nav-link:hover{
+    text-decoration: underline;
+    text-decoration-color: var(--color-secondary);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.nav-link:active {
+    text-decoration-color: var(--color-primary);
+}
+
+.nav-link.active {
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: 5px;
 }
 
 #hero-section{
@@ -208,7 +298,7 @@ header {
     flex-direction: column;
     align-content: center;
     justify-content: center;
-    padding: 128px;
+    padding: 228px 128px;
     
     background-color: var(--color-primary);
 }
@@ -280,7 +370,8 @@ header {
 }
 
 .icons-wrap:hover{
-    background-color: var(--color-background);
+    background-color: transparent;
+    border-color: var(--color-secondary);
 }
 
 #stats-section{
@@ -310,6 +401,164 @@ header {
 
 .stat-suffix{
     color: var(--color-primary);
+}
+
+#services-section{
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    padding: 0 64px 96px 64px;
+
+    background-color: var(--color-background);
+}
+
+.services-container{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.services-list{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    width: 682px;
+}
+
+.service-item{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 16px 16px 24px;
+    border-radius: 16px;
+    width: 100%;
+
+    background-color: var(--color-foreground);
+
+    transition:
+        gap 0.5s cubic-bezier(0.76, 0, 0.24, 1),
+        padding 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.service-item.is-open{
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.service-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.service-title{
+    font-size: var(--text-subheadline-size);
+    font-weight: var(--text-subheadline-weight);
+    color: var(--color-background);
+}
+
+.service-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font-family: var(--font-family-base);
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.service-toggle:hover{
+    background-color: var(--color-secondary);
+    color: var(--color-foreground);
+
+    cursor: pointer;
+}
+
+.service-body{
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition:
+        grid-template-rows 0.5s cubic-bezier(0.76, 0, 0.24, 1),
+        opacity 0.4s ease;
+}
+
+.service-item.is-open .service-body{
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.service-body-inner{
+    overflow: hidden; /* wajib: membatasi tinggi baris 0fr */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.service-body-inner > *{
+    transform: translateY(8px);
+    opacity: 0;
+
+    transition:
+        transform 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.1s,
+        opacity 0.5s ease 0.1s;
+}
+
+.service-item.is-open .service-body-inner > *{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.service-description{
+    font-size: var(--text-caption-size);
+    font-weight: var(--text-caption-weight);
+    color: var(--color-background);
+
+    max-width: 386px;
+}
+
+.service-tags{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.service-tag{
+    padding: 8px 16px;
+    border-radius: 2px;
+
+    background-color: var(--color-secondary);
+    color: var(--color-foreground);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+}
+
+.services-statement{
+    font-size: var(--text-subheadline-size);
+    font-weight: var(--text-headline-weight);
+    color: var(--color-foreground);
+
+    max-width: 336px;
 }
 
 #projects-section{
@@ -507,6 +756,7 @@ footer {
     align-items: flex-start;
     justify-content: space-between;
     gap: 64px;
+    padding: 24px;
 
     width: 100%;
 }
