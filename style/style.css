@@ -86,7 +86,7 @@ a{
     align-items: center;
     justify-content: center;
 
-    background-color: var(--color-foreground);
+    background-color: var(--color-primary);
 
     transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
 }
@@ -113,7 +113,7 @@ a{
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: var(--color-background);
+    background-color: var(--color-primary);
 }
 
 .intro-curve {
@@ -140,6 +140,11 @@ a{
     width: fit-content;
     font-size: var(--text-body-size);
     font-weight: var(--text-body-weight);
+    cursor: pointer;
+}
+
+.button:active{
+    transform: translateY(1px);
 }
 
 .primary-button {
@@ -298,7 +303,7 @@ header {
     flex-direction: column;
     align-content: center;
     justify-content: center;
-    padding: 228px 128px;
+    padding: 128px;
     
     background-color: var(--color-primary);
 }
@@ -370,7 +375,7 @@ header {
 }
 
 .icons-wrap:hover{
-    background-color: transparent;
+    background-color: var(--color-secondary);
     border-color: var(--color-secondary);
 }
 
@@ -419,7 +424,7 @@ header {
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-around;
-    gap: 20px;
+    gap: 64px;
 }
 
 .services-list{
@@ -512,7 +517,8 @@ header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    padding-right: 48px;
+    gap: 12px;
 }
 
 .service-body-inner > *{
@@ -530,11 +536,11 @@ header {
 }
 
 .service-description{
-    font-size: var(--text-caption-size);
+    font-size: var(--text-body-size);
     font-weight: var(--text-caption-weight);
     color: var(--color-background);
 
-    max-width: 386px;
+    /* max-width: 386px; */
 }
 
 .service-tags{
@@ -703,29 +709,9 @@ header {
     color: var(--color-foreground);
 }
 
-.form-group{
+.contact-actions{
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    align-items: center;
-    gap: 8px;
-    /* max-width: 984px; */
-}
-
-.input-form{
-    font-size: var(--text-body-size);
-    text-align: start;
-    padding: 16px 32px;
-    border-radius: 99px;
-    border: solid 1px var(--color-foreground);
-
-    width: 100%;
-    max-width: 794px;
-    min-width: 0;
-}
-
-.submit-button{
-    white-space: nowrap;
 }
 
 footer {
@@ -831,4 +817,10 @@ footer {
     font-weight: 800;
     line-height: 0.72;
     margin-bottom: -0.08em; /* Menarik baseline/bottom agar mepet ke tepi bawah */
+}
+
+@media (max-width: 900px) {
+    #contact-section{
+        padding: 96px 24px;
+    }
 }
