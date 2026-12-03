@@ -1,8 +1,12 @@
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --color-primary: #360CCC;      /* variable: primary */
-  --color-secondary: #e1ff00;    /* variable: secondary */
-  --color-tertiary: #9A85E5;     /* variable: ternary */
-  --color-foreground: #000000;   /* variable: foreground */
+  --color-primary: #360CCC;     
+  --color-secondary: #e1ff00;   
+  --color-tertiary: #9A85E5;    
+  --color-foreground: #000000;  
   --color-background: #FFFFFF;
   --color-muted: #949499;
   --color-surface: #DBDBDB;
@@ -32,23 +36,6 @@
   --text-label-size: 0.625rem;   /* 10px */
   --text-label-line: normal;
   --text-label-weight: 300;
-
-  /* ========================================
-   * Radius / Spacing / Size (contoh praktis)
-   * ======================================== */
-  --radius-sm: 2px;
-  --radius-md: 8px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-
-  --space-2: 8px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-
-  /* Kotak demo */
-  --box-width: 200px;
-  --box-height: 120px;
 }
 
 * {
@@ -70,6 +57,27 @@ a{
     /* max-lines: 1; */
 }
 
+.reveal {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(28px);
+    transition:
+        opacity 0.7s ease-out,
+        filter 0.7s ease-out,
+        transform 0.7s ease-out;
+    will-change: opacity, filter, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* Opsional: jeda antar item yang muncul berurutan */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+
 .button {
     padding: 16px 32px;
     border-radius: 99px;
@@ -81,18 +89,27 @@ a{
 
 .primary-button {
     background-color: var(--color-secondary);
+    border: solid 1px var(--color-secondary);
     color: var(--color-foreground);
 }
 
 .primary-button:hover{
     background-color: var(--color-foreground);
-    color: var(--color-background);
-    animation: 1000ms ease-out;
+    border: solid 1px var(--color-foreground);
+    color: var(--color-secondary);
+    cursor: pointer;
 }
 
 .secondary-button {
     background-color: black;
+    border: solid 1px var(--color-foreground);
     color: white;
+}
+
+.secondary-button:hover {
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--color-secondary);
 }
 
 header {
@@ -153,7 +170,7 @@ header {
 .hero-text{
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
 .hero-headline {
@@ -162,6 +179,11 @@ header {
     line-height: var(--text-hero-line);
     color: var(--color-background);
     text-align: center;
+}
+
+.hero-headline span:hover{
+    color: var(--color-secondary);
+    cursor: pointer;
 }
 
 .hero-subheadline{
@@ -233,6 +255,34 @@ header {
     color: var(--color-secondary);
 }
 
+.icons-container{
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.icons-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.icons {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+.icons-wrap:hover{
+    background-color: var(--color-background);
+}
+
 #stats-section{
     height: fit-content;
     display: flex;
@@ -267,6 +317,13 @@ header {
     padding: 128px 36px;
 
     background: linear-gradient(var(--color-primary), var(--color-foreground));
+}
+
+#projects-list-section{
+    height: fit-content;
+    padding: 128px 36px;
+
+    background: linear-gradient(var(--color-primary), var(--color-background));
 }
 
 .projects-container{
@@ -305,10 +362,19 @@ header {
     background-color: var(--color-secondary);
 }
 
-.projects-card-cover{
+.projects-card-cover {
     height: 250px;
     border-radius: 2px;
     background: linear-gradient(var(--color-primary), var(--color-foreground));
+    overflow: hidden; /* memotong gambar yang melebihi area cover */
+}
+
+.projects-card-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      
+    object-position: center;
 }
 
 .projects-card-body{
@@ -334,6 +400,7 @@ header {
 
 .projects-card-link, .projects-card-description{
     font-size: var(--text-caption-size);
+    color: var(--color-foreground);
 }
 
 .projects-card-link:hover{
@@ -362,6 +429,11 @@ header {
     display: flex;
     flex-direction: column;
     gap: 32px;
+
+    /* background: linear-gradient(var(--color-primary), var(--color-foreground)); */
+    /* background-color: var(--color-primary); */
+    padding: 64px 0;
+    border-radius: 8px;
 }
 
 .contact-heading{
@@ -373,11 +445,13 @@ header {
 
 .contact-label{
     font-size: var(--text-body-size);
+    color: var(--color-foreground);
 }
 
 .contact-title{
     font-size: var(--text-headline-size);
     text-align: center;
+    color: var(--color-foreground);
 }
 
 .form-group{
@@ -403,4 +477,108 @@ header {
 
 .submit-button{
     white-space: nowrap;
+}
+
+footer {
+    padding-top: 96px;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient( var(--color-background), var(--color-primary), var(--color-foreground));
+    overflow: hidden;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 112px; 
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-bottom: 0;
+}
+
+.footer-inner{   
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 64px;
+
+    width: 100%;
+}
+
+.footer-brand{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: fit-content;
+}
+
+.footer-email{
+    padding: 16px 32px;
+    border-radius: 99px;
+    border: solid 1px var(--color-foreground);
+    width: fit-content;
+    font-size: var(--text-body-size);
+}
+
+.footer-email:hover{
+    border: solid 1px var(--color-secondary);
+    background-color: var(--color-secondary);
+    cursor: pointer;
+}
+
+.footer-credit{
+    font-size: var(--text-caption-size);
+    white-space: nowrap;
+}
+
+.footer-columns {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 72px; /* jarak antar kolom Get in Touch & Quick Access lebih terkontrol */
+    width: fit-content;
+    margin-right: 48px; /* opsional: memberi napas dari sisi kanan */
+}
+
+.footer-column-item{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+}
+
+.footer-list{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+}
+
+.footer-link{
+    font-size: var(--text-body-size);
+    font-weight: var(--text-caption-weight);
+    color: black;
+}
+
+.footer-link:hover{
+    color: var(--color-secondary);
+    font-weight: var(--text-body-weight);
+    cursor: pointer;
+}
+
+.footer-wordmark {
+    display: block;
+    width: 100%;
+    text-align: center;
+    /* Ukuran besar agar lebarnya memenuhi/mendekati penuh lebar layar */
+    font-size: clamp(5rem, 26vw, 340px);
+    font-weight: 800;
+    line-height: 0.72;
+    margin-bottom: -0.08em; /* Menarik baseline/bottom agar mepet ke tepi bawah */
 }
