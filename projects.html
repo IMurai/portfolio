@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
@@ -34,59 +35,50 @@
 
     <main>
         <section id="hero-section">
-            <div class="hero-container">
+            <div class="hero-container reveal">
                 <div class="hero-text">
-                    <p class="hero-subheadline">Welcome to My Portfolio</p>
-
                     <h1 class="hero-headline">
-                        Hi! I'm Raihaan<br>
-                        A Mobile Apps Developer
+                        Selected Project
                     </h1>
-                </div>
-                <div class="hero-actions">
-                    <a class="button primary-button" href="#about">
-                        Get to Know Me
-                    </a>
-
-                    <a class="button secondary-button" href="#projects">
-                        Explore My Work
-                    </a>
                 </div>
             </div>
         </section>
 
         <section id="projects-list-section">
-            <div class="projects-container">
+            <div class="projects-container reveal">
+                <p class="feature-projects-description">
+                    Explore the projects where design, engineering, and problem-solving come together.
+                </p>
                 <div class="projects-card-container">
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <!-- image -->
+                            <img src="assets/img/image.png" alt="project image">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
                                 <p class="projects-card-title">
-                                    Prabowo Robot
+                                    Jadwalin Calender
                                 </p>
 
-                                <p class="projects-card-link">
+                                <a href="https://github.com/IMurai/jadwalin" target="_blank" class="projects-card-link">
                                     View on Github
-                                </p>
+                                </a>
                             </div>
 
-                            <p class="tag-label">Frontend Developer</p>
+                            <p class="tag-label">Fullstack</p>
                             <p class="projects-card-description">
-                                A collaborative workspace for organizing ideas and turning them into actionable tasks.
+                                Aplikasi kalender dan manajemen jadwal berbasis web dengan integrasi AI, dibangun menggunakan React 19 + Vite 8 + TypeScript + Tailwind CSS 4.
                             </p>
                         </div>
                     </div>
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <!-- image -->
+                            <img src="assets/img/bmw.png" alt="project image">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
                                 <p class="projects-card-title">
-                                    Prabowo Robot
+                                    BMW M4 3D Showroom
                                 </p>
 
                                 <p class="projects-card-link">
@@ -94,9 +86,9 @@
                                 </p>
                             </div>
                             
-                            <p class="tag-label">Frontend Developer</p>
+                            <p class="tag-label">Frontend   </p>
                             <p class="projects-card-description">
-                                A collaborative workspace for organizing ideas and turning them into actionable tasks.
+                                Website showroom mobil 3D interaktif untuk BMW M4, dibangun dengan three.js + Vite + TypeScript (strict).
                             </p>
                         </div>
                     </div>
@@ -105,33 +97,33 @@
                 <div class="projects-card-container">
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <!-- image -->
+                            <img src="assets/img/portfolio.png" alt="project image">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
                                 <p class="projects-card-title">
-                                    Prabowo Robot
+                                    Portfolio
                                 </p>
 
-                                <p class="projects-card-link">
+                                <a href="https://github.com/IMurai/portfolio" target="_blank" class="projects-card-link">
                                     View on Github
-                                </p>
+                                </a>
                             </div>
 
-                            <p class="tag-label">Frontend Developer</p>
+                            <p class="tag-label">Frontend</p>
                             <p class="projects-card-description">
-                                A collaborative workspace for organizing ideas and turning them into actionable tasks.
+                                Aplikasi kalender dan manajemen jadwal berbasis web dengan integrasi AI, dibangun menggunakan React 19 + Vite 8 + TypeScript + Tailwind CSS 4.
                             </p>
                         </div>
                     </div>
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <!-- image -->
+                            <img src="assets/img/bmw.png" alt="project image">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
                                 <p class="projects-card-title">
-                                    Prabowo Robot
+                                    BMW M4 3D Showroom
                                 </p>
 
                                 <p class="projects-card-link">
@@ -139,9 +131,9 @@
                                 </p>
                             </div>
                             
-                            <p class="tag-label">Frontend Developer</p>
+                            <p class="tag-label">Frontend   </p>
                             <p class="projects-card-description">
-                                A collaborative workspace for organizing ideas and turning them into actionable tasks.
+                                Website showroom mobil 3D interaktif untuk BMW M4, dibangun dengan three.js + Vite + TypeScript (strict).
                             </p>
                         </div>
                     </div>
@@ -150,7 +142,7 @@
         </section>
 
         <section id="contact-section">
-            <div class="contact-container">
+            <div class="contact-container reveal">
                 <div class="contact-heading">
                     <p class="contact-label">
                         Have an idea in mind?
@@ -162,8 +154,8 @@
 
                 <div class="form-container">
                     <form class="form-group" method="POST" action="mailto:raihaan.tech@proton.com" enctype="multipart/form-data" target="_blank">
-                        <!-- <input class="input-form" type="text" placeholder="Tell me a litte about your idea...."> -->
-                        <button class="button primary-button submit-button" type="submit">Tell me a litte about your idea</button>
+                        <input class="input-form" type="text" placeholder="Tell me a litte about your idea....">
+                        <button class="button primary-button submit-button" type="submit">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -171,7 +163,7 @@
     </main>
 
     <footer>
-        <div class="footer-container">
+        <div class="footer-container reveal">
             <div class="footer-inner">
                 <div class="footer-brand">
                     <p class="footer-email">

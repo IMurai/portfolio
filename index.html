@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
@@ -161,7 +162,7 @@
         </section>
 
         <section id="contact-section">
-            <div class="contact-container">
+            <div class="contact-container reveal">
                 <div class="contact-heading">
                     <p class="contact-label">
                         Have an idea in mind?
@@ -182,7 +183,7 @@
     </main>
 
     <footer>
-        <div class="footer-container">
+        <div class="footer-container reveal">
             <div class="footer-inner">
                 <div class="footer-brand">
                     <p class="footer-email">
@@ -220,26 +221,5 @@
             </h1>
         </div>
     </footer>
-
-    <script>
-    const revealElements = document.querySelectorAll(".reveal");
-
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    obs.unobserve(entry.target); // animasi jalan sekali
-                }
-            });
-        },
-        {
-            threshold: 0.15, // muncul saat ~15% elemen masuk viewport
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-</script>
 </body>
 </html>
