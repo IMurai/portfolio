@@ -1,90 +1,161 @@
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Scroll reveal */
+
 const revealElements = document.querySelectorAll(".reveal");
 
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    obs.unobserve(entry.target); // animasi jalan sekali
-                }
-            });
-        },
-        {
-            threshold: 0.15, 
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
+if (revealElements.length > 0) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => element.classList.add("is-visible"));
+    } else {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
 
-    revealElements.forEach((el) => observer.observe(el));
+        revealElements.forEach((element) => revealObserver.observe(element));
+    }
+}
+
+/* Mobile menu */
+
+const navToggle = document.querySelector(".nav-toggle");
+const siteMenu = document.querySelector("#site-menu");
+
+if (navToggle && siteMenu) {
+    const pageRegions = document.querySelectorAll("main, footer");
+
+    const setMenuState = (isOpen) => {
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        siteMenu.classList.toggle("is-open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+
+        pageRegions.forEach((region) => {
+            region.inert = isOpen;
+        });
+    };
+
+    navToggle.addEventListener("click", () => {
+        setMenuState(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    siteMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuState(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+            setMenuState(false);
+            navToggle.focus();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            navToggle.getAttribute("aria-expanded") === "true" &&
+            !event.target.closest("header")
+        ) {
+            setMenuState(false);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            setMenuState(false);
+        }
+    });
+}
+
+/* Stat counters */
 
 const statNumbers = document.querySelectorAll(".stat-count");
-const statTargets = [];
+const statsContainer = document.querySelector(".stats-container");
 
-statNumbers.forEach((stat) => {
-    statTargets.push({ element: stat, target: parseInt(stat.textContent, 10) });
-    stat.textContent = "0";
-});
+if (statNumbers.length > 0 && statsContainer) {
+    const statTargets = Array.from(statNumbers).map((element) => {
+        const target = parseInt(element.textContent, 10);
+        element.textContent = "0";
+        return { element, target };
+    });
 
-if (statTargets.length > 0) {
-    function animateStatNumber(element, target, duration) {
+    const animateStatNumber = (element, target, duration) => {
         const startTime = performance.now();
 
-        function update(currentTime) {
+        const update = (currentTime) => {
             const progress = Math.min((currentTime - startTime) / duration, 1);
-            const easedProgress = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-            element.textContent = Math.round(target * easedProgress);
+            element.textContent = String(Math.round(target * easedProgress));
 
             if (progress < 1) {
                 requestAnimationFrame(update);
             }
-        }
+        };
 
         requestAnimationFrame(update);
+    };
+
+    if (prefersReducedMotion) {
+        statTargets.forEach(({ element, target }) => {
+            element.textContent = String(target);
+        });
+    } else {
+        const statsObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        statTargets.forEach(({ element, target }) => {
+                            animateStatNumber(element, target, 1500);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        statsObserver.observe(statsContainer);
     }
-
-    const statsObserver = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    statTargets.forEach(({ element, target }) => {
-                        animateStatNumber(element, target, 1500);
-                    });
-
-                    obs.unobserve(entry.target); // animasi jalan sekali
-                }
-            });
-        },
-        {
-            threshold: 0.15,
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    statsObserver.observe(document.querySelector(".stats-container"));
 }
 
-const serviceItems = document.querySelectorAll(".service-item");
-
-serviceItems.forEach((item) => {
-    const toggle = item.querySelector(".service-toggle");
-
-    toggle.addEventListener("click", () => {
-        if (item.classList.contains("is-open")) {
-            return;
-        }
-
-        serviceItems.forEach((otherItem) => otherItem.classList.remove("is-open"));
-        item.classList.add("is-open");
-    });
-});
+/* Intro overlay */
 
 const introOverlay = document.querySelector(".intro-overlay");
 const introWord = document.querySelector(".intro-word");
 const introCurvePath = document.querySelector(".intro-curve-path");
 
-if (introOverlay && sessionStorage.getItem("introSeen") === null) {
-    sessionStorage.setItem("introSeen", "true");
+const hasSeenIntro = () => {
+    try {
+        return sessionStorage.getItem("introSeen") !== null;
+    } catch (error) {
+        return false;
+    }
+};
+
+const markIntroSeen = () => {
+    try {
+        sessionStorage.setItem("introSeen", "true");
+    } catch (error) {
+        /* storage can be blocked; the intro then runs again next visit */
+    }
+};
+
+if (introOverlay && !hasSeenIntro()) {
+    markIntroSeen();
 
     const greetings = [
         "Hello", "Bonjour", "Hola", "Ciao", "Olá",
@@ -98,7 +169,7 @@ if (introOverlay && sessionStorage.getItem("introSeen") === null) {
 
     let greetingIndex = 0;
 
-    function finishIntro() {
+    const finishIntro = () => {
         introOverlay.classList.add("is-hidden");
         document.body.style.overflow = "";
 
@@ -110,26 +181,31 @@ if (introOverlay && sessionStorage.getItem("introSeen") === null) {
         setTimeout(() => {
             introOverlay.style.display = "none";
         }, 1100);
-    }
+    };
 
-    function showNextGreeting() {
-        greetingIndex += 1;
-        introWord.textContent = greetings[greetingIndex];
+    if (prefersReducedMotion) {
+        introOverlay.style.display = "none";
+        document.body.style.overflow = "";
+    } else {
+        const showNextGreeting = () => {
+            greetingIndex += 1;
+            introWord.textContent = greetings[greetingIndex];
 
-        if (greetingIndex === greetings.length - 1) {
-            setTimeout(finishIntro, 1000);
-            return;
+            if (greetingIndex === greetings.length - 1) {
+                setTimeout(finishIntro, 1000);
+                return;
+            }
+
+            setTimeout(showNextGreeting, 150);
+        };
+
+        document.body.style.overflow = "hidden";
+
+        setTimeout(showNextGreeting, 1000);
+
+        if (introCurvePath) {
+            introCurvePath.setAttribute("d", curveBulge);
         }
-
-        setTimeout(showNextGreeting, 150);
-    }
-
-    document.body.style.overflow = "hidden";
-
-    setTimeout(showNextGreeting, 1000);
-
-    if (introCurvePath) {
-        introCurvePath.setAttribute("d", curveBulge);
     }
 } else if (introOverlay) {
     introOverlay.style.display = "none";

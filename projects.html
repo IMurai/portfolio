@@ -4,15 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Raihaan Portfolio</title>
+    <link rel="icon" href="data:,">
 
     <link rel="stylesheet" href="style/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <script src="script.js" defer></script>
+    <noscript>
+        <style>
+            .reveal { opacity: 1; filter: none; transform: none; }
+            .intro-overlay { display: none; }
+
+            @media (max-width: 900px) {
+                .nav-toggle { display: none; }
+                .nav-actions {
+                    position: static;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 8px;
+                    width: auto;
+                    height: auto;
+                    padding: 0;
+                    background: transparent;
+                    transform: none;
+                    visibility: visible;
+                }
+                .nav-menu { flex-direction: row; gap: 8px; }
+                .nav-link { font-size: 0.75rem; min-height: 44px; }
+                .nav-cta { display: none; }
+            }
+        </style>
+    </noscript>
 </head>
 <body>
-    <div class="intro-overlay">
+    <div class="intro-overlay" aria-hidden="true">
         <p class="intro-greeting">
             <span class="intro-dot"></span>
             <span class="intro-word">Hello</span>
@@ -24,21 +50,27 @@
 
     <header>
         <div class="navbar-container">
-            <a class="nav-title" href="index.html">Raihaan</a>
-            <nav class="nav-actions">
+            <a class="nav-title" href="index.html">Raihaan.</a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav class="nav-actions" id="site-menu" aria-label="Main">
                 <ul class="nav-menu">
                     <li class="nav-item">
                         <a class="nav-link" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a class="nav-link" href="index.html#about-section">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="projects.html">Projects</a>
+                        <a class="nav-link active" href="projects.html" aria-current="page">Projects</a>
                     </li>
                 </ul>
 
-                <a class="button secondary-button" href="#contact">Contact</a>
+                <a class="button secondary-button nav-cta" href="#contact-section">Contact</a>
             </nav>
         </div>
     </header>
@@ -62,12 +94,12 @@
                 <div class="projects-card-container">
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <img src="assets/img/image.png" alt="project image">
+                            <img src="assets/img/image.png" alt="Jadwalin calendar app interface" width="556" height="384" loading="lazy">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
                                 <p class="projects-card-title">
-                                    Jadwalin Calender
+                                    Jadwalin Calendar
                                 </p>
 
                                 <a href="https://github.com/IMurai/jadwalin" target="_blank" class="projects-card-link">
@@ -83,7 +115,7 @@
                     </div>
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <img src="assets/img/bmw.png" alt="project image">
+                            <img src="assets/img/bmw.png" alt="BMW M4 3D showroom scene" width="556" height="384" loading="lazy">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
@@ -91,9 +123,9 @@
                                     BMW M4 3D Showroom
                                 </p>
 
-                                <p class="projects-card-link">
+                                <a href="https://github.com/IMurai/theee-js" target="_blank" class="projects-card-link">
                                     View on Github
-                                </p>
+                                </a>
                             </div>
                             
                             <p class="tag-label">Frontend   </p>
@@ -107,7 +139,7 @@
                 <div class="projects-card-container">
                     <div class="projects-card">
                         <div class="projects-card-cover">
-                            <img src="assets/img/portfolio.png" alt="project image">
+                            <img src="assets/img/portfolio.png" alt="Portfolio website interface" width="556" height="384" loading="lazy">
                         </div>
                         <div class="projects-card-body">
                             <div class="projects-card-header">
@@ -126,27 +158,6 @@
                             </p>
                         </div>
                     </div>
-                    <!-- <div class="projects-card">
-                        <div class="projects-card-cover">
-                            <img src="assets/img/bmw.png" alt="project image">
-                        </div>
-                        <div class="projects-card-body">
-                            <div class="projects-card-header">
-                                <p class="projects-card-title">
-                                    BMW M4 3D Showroom
-                                </p>
-
-                                <p class="projects-card-link">
-                                    View on Github
-                                </p>
-                            </div>
-                            
-                            <p class="tag-label">Frontend   </p>
-                            <p class="projects-card-description">
-                                Website showroom mobil 3D interaktif untuk BMW M4, dibangun dengan three.js + Vite + TypeScript (strict).
-                            </p>
-                        </div>
-                    </div> -->
                 </div>
             </div>
         </section>
@@ -157,9 +168,9 @@
                     <p class="contact-label">
                         Have an idea in mind?
                     </p>
-                    <p class="contact-title">
+                    <h2 class="contact-title">
                         Let's build something meaningful together.
-                    </p>
+                    </h2>
                 </div>
 
                 <div class="contact-actions">
@@ -173,9 +184,9 @@
         <div class="footer-container reveal">
             <div class="footer-inner">
                 <div class="footer-brand">
-                    <p class="footer-email">
+                    <a class="footer-email" href="mailto:raihaan.tech@proton.me">
                         raihaan.tech@proton.me
-                    </p>
+                    </a>
         
                     <p class="footer-credit">
                         © 2026 Muhammad Raihaan Naafi Attaryanto. All rights reserved.
@@ -184,28 +195,27 @@
 
                 <div class="footer-columns">
                     <div class="footer-column-item">
-                        <p class="footer-column-heading">Get in Touch</p>
+                        <p class="footer-column-heading">Quick Access</p>
                         <ul class="footer-list">
-                            <li class="footer-list-item"><a href="#" class="footer-link">Email</a></li>
-                            <li class="footer-list-item"><a href="#" class="footer-link">Linkedin</a></li>
-                            <li class="footer-list-item"><a href="#" class="footer-link">Instagram</a></li>
-                            <li class="footer-list-item"><a href="#" class="footer-link">Github</a></li>
+                            <li class="footer-list-item"><a href="index.html#hero-section" class="footer-link">Home</a></li>
+                            <li class="footer-list-item"><a href="index.html#about-section" class="footer-link">About</a></li>
+                            <li class="footer-list-item"><a href="projects.html" class="footer-link">Projects</a></li>
                         </ul>
                     </div>
 
                     <div class="footer-column-item">
-                        <p class="footer-column-heading">Quick Acsess</p>
+                        <p class="footer-column-heading">Get in Touch</p>
                         <ul class="footer-list">
-                            <li class="footer-list-item"><a href="#hero-section" class="footer-link">Home</a></li>
-                            <li class="footer-list-item"><a href="#about-section" class="footer-link">About</a></li>
-                            <li class="footer-list-item"><a href="#projects-section" class="footer-link">Projects</a></li>
+                            <li class="footer-list-item"><a href="mailto:raihaan.tech@proton.me" class="footer-link">Email</a></li>
+                            <li class="footer-list-item"><a href="https://www.instagram.com/im.murai/" class="footer-link" target="_blank" rel="noopener">Instagram</a></li>
+                            <li class="footer-list-item"><a href="https://github.com/IMurai" class="footer-link" target="_blank" rel="noopener">Github</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            <h1 class="footer-wordmark">
+            <p class="footer-wordmark" aria-hidden="true">
                 Raihaan
-            </h1>
+            </p>
         </div>
     </footer>
 </body>
