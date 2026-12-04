@@ -491,7 +491,8 @@ header {
 
 .services-statement {
   max-width: 810px;
-  font-size: var(--text-headline-size);
+  /* font-size: var(--text-headline-size); */
+  font-size: 3rem;
   font-weight: 400;
   line-height: 1.25;
   text-align: left;
@@ -500,7 +501,7 @@ header {
 
 .services-list {
   width: 100%;
-  border-top: 1px solid var(--color-background);
+  border-top: 0.5px solid var(--color-background);
 }
 
 .service-item {
@@ -508,7 +509,7 @@ header {
   align-items: center;
   gap: 64px;
   padding: 0.75rem 0.5rem;
-  border-bottom: 1px solid var(--color-background);
+  border-bottom: 0.5px solid var(--color-background);
 }
 
 .service-title {
@@ -540,9 +541,22 @@ header {
   min-height: 24px;
   padding: 0.25rem 1rem;
   border-radius: 99px;
-  background-color: var(--color-surface);
+  color: var(--color-background);
+  border: solid var(--color-background) 0.5px;
+  /* background-color: var(--color-surface); */
   font-size: var(--text-label-size);
   font-weight: 300;
+}
+
+.service-tag:hover{
+  color: var(--color-foreground);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  cursor: pointer;
+}
+
+.number-service{
+  color: var(--color-secondary);
 }
 
 /* Featured projects */
