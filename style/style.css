@@ -4,7 +4,7 @@ html {
 
 :root {
   --color-primary: #360CCC;
-  --color-primary-deep: #2A0A9E;
+  --color-primary-deep: #2a0a9ead;
   --color-tertiary: #9A85E5;
   --color-secondary: #E0F541;
   --color-foreground: #050114;
@@ -440,7 +440,7 @@ header {
 
 #stats-section {
   padding: 6rem 15.75rem;
-  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-background) 82%);
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-foreground) 82%);
 }
 
 .stats-container {
@@ -458,29 +458,31 @@ header {
 }
 
 .stat-label {
+  color: var(--color-background);
   font-size: var(--text-body-size);
 }
 
 .stat-number {
+  color: var(--color-background);
   font-size: clamp(3.5rem, 6.67vw, 6rem);
   line-height: 0.73;
 }
 
 .stat-suffix {
-  color: var(--color-primary-deep);
+  color: var(--color-secondary);
 }
 
 /* Services */
 
 #services-section {
   padding: 3.375rem 6rem;
-  background-color: var(--color-background);
+  background-color: var(--color-foreground);
 }
 
 .services-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: left;
   gap: 3.375rem;
   width: 100%;
   max-width: 1248px;
@@ -492,12 +494,13 @@ header {
   font-size: var(--text-headline-size);
   font-weight: 400;
   line-height: 1.25;
-  text-align: center;
+  text-align: left;
+  color: var(--color-background);
 }
 
 .services-list {
   width: 100%;
-  border-top: 1px solid var(--color-surface);
+  border-top: 1px solid var(--color-background);
 }
 
 .service-item {
@@ -505,16 +508,18 @@ header {
   align-items: center;
   gap: 64px;
   padding: 0.75rem 0.5rem;
-  border-bottom: 1px solid var(--color-surface);
+  border-bottom: 1px solid var(--color-background);
 }
 
 .service-title {
+  color: var(--color-background);
   flex: 0 0 312px;
   font-size: var(--text-body-size);
   font-weight: 400;
 }
 
 .service-description {
+  color: var(--color-background);
   flex: 0 0 400px;
   font-size: var(--text-caption-size);
   line-height: 1.4;
@@ -524,6 +529,7 @@ header {
   display: flex;
   flex: 0 0 190px;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 8px 12px;
   margin-left: auto;
 }
@@ -785,7 +791,7 @@ footer {
 .footer-list {
   display: flex;
   flex-direction: column;
-  gap: px;
+  gap: 8px;
 }
 
 .footer-link {
@@ -796,6 +802,7 @@ footer {
   text-decoration-color: transparent;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
+  height: fit-content;
 }
 
 .footer-link:hover {
@@ -1054,5 +1061,14 @@ footer {
 
   .footer-credit {
     max-width: 30ch;
+  }
+
+  .footer-list {
+    gap: 8px;
+  }
+
+  .footer-link {
+    min-height: 0;
+    padding: 2px 0;
   }
 }
