@@ -5,10 +5,10 @@ html {
 :root {
   --color-primary: #360CCC;
   --color-primary-deep: #2A0A9E;
-  --color-secondary: #5E3CD6;
   --color-tertiary: #9A85E5;
-  --color-accent: #E0F541;
+  --color-secondary: #E0F541;
   --color-foreground: #050114;
+  --color-black: #000000;
   --color-background: #FFFFFF;
   --color-surface: #DBDBDB;
   --color-muted: #4C4C58;
@@ -69,10 +69,9 @@ button {
   outline-offset: 3px;
 }
 
-/* Primary blue disappears on the dark gradient sections; lime keeps the ring visible there. */
 #hero-section :focus-visible,
 #projects-section :focus-visible {
-  outline-color: var(--color-accent);
+  outline-color: var(--color-secondary);
 }
 
 a,
@@ -130,7 +129,7 @@ label[for] {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-primary);
+  background-color: var(--color-black);
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
 }
 
@@ -154,7 +153,7 @@ label[for] {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: var(--color-accent);
+  background-color: var(--color-primary);
 }
 
 .intro-curve {
@@ -166,7 +165,7 @@ label[for] {
 }
 
 .intro-curve-path {
-  fill: var(--color-foreground);
+  fill: var(--color-black);
 }
 
 @keyframes intro-fade-in {
@@ -199,15 +198,15 @@ label[for] {
 }
 
 .primary-button {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
   color: var(--color-foreground);
 }
 
 .primary-button:hover {
   background-color: var(--color-foreground);
   border-color: var(--color-foreground);
-  color: var(--color-accent);
+  color: var(--color-secondary);
 }
 
 .secondary-button {
@@ -217,15 +216,15 @@ label[for] {
 }
 
 .secondary-button:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
   color: var(--color-foreground);
 }
 
 /* Header */
 
 header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
@@ -278,7 +277,7 @@ header {
 
 .nav-link:hover {
   color: var(--color-primary);
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-secondary);
 }
 
 .nav-link:active {
@@ -403,7 +402,7 @@ header {
 }
 
 .hero-scroll-hint:hover {
-  color: var(--color-accent);
+  color: var(--color-secondary);
 }
 
 /* About */
@@ -542,6 +541,10 @@ header {
 
 /* Featured projects */
 
+#projects-list-section{
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-background) 100%);
+}
+
 #projects-section {
   padding: 8rem 2.25rem;
   background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-foreground) 100%);
@@ -586,7 +589,7 @@ header {
 }
 
 a.projects-card:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-secondary);
   transform: translateY(-3px);
 }
 
@@ -747,8 +750,8 @@ footer {
 }
 
 .footer-email:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
 }
 
 .footer-email:active {
@@ -782,7 +785,7 @@ footer {
 .footer-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: px;
 }
 
 .footer-link {
